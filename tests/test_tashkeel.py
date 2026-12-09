@@ -101,6 +101,16 @@ def test_stripping_rejects_a_non_string():
     with pytest.raises(TypeError):
         strip_marks(42)
 
+@pytest.mark.parametrize("value", [None, 5, b"x"])
+def test_canonical_rejects_a_non_string(value):
+    with pytest.raises(TypeError, match="canonical"):
+        canonical(value)
+
+
+@pytest.mark.parametrize("value", [None, 5, b"x"])
+def test_shadda_first_rejects_a_non_string(value):
+    with pytest.raises(TypeError, match="shadda_first"):
+        shadda_first(value)
 
 def test_the_dagger_alef_can_be_written_out():
     assert dagger_alef_to_alef("\u0647\u0670\u0630\u0627") == "\u0647\u0627\u0630\u0627"
